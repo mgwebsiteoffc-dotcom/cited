@@ -80,5 +80,6 @@
         <main class="flex-1 p-4 max-w-7xl w-full">@yield('content')</main>
     </div>
 </div>
+@stack('scripts')
 </body>
 </html>
