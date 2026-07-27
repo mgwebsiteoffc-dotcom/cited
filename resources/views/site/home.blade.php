@@ -6,38 +6,38 @@
 @section('structured_data')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@@context": "https://schema.org",
+    "@@type": "FAQPage",
     "mainEntity": [
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "What is AI visibility?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "AI visibility measures how often and how prominently your brand appears when AI assistants like ChatGPT, Gemini, and Perplexity answer questions about your product category. It tracks which sources AI reads and whether your brand is cited from your own domain or third-party platforms."
             }
         },
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "How does the free audit work?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "Enter your brand name, website, and product category. We run real buyer-intent prompts across ChatGPT, Perplexity, and Gemini, then show you your visibility score, owned-domain citation share, and which competitors AI names instead of you. Results appear in about 60 seconds."
             }
         },
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "Which AI engines do you track?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "We track ChatGPT (OpenAI Responses API with web search), Perplexity (API), Gemini (with Google Search grounding), and Google AI Overviews (via SERP provider). We query these programmatically, not by scraping consumer interfaces."
             }
         },
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "How is this different from traditional SEO?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "Traditional SEO optimizes for search engine rankings. AI visibility (GEO — Generative Engine Optimization) optimizes for inclusion in AI-generated answers. AI engines read different sources than Google's crawler, cite URLs differently, and weight brand mentions through their own logic. Your SEO rank and AI visibility can diverge significantly."
             }
         }

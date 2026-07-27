@@ -6,23 +6,23 @@
 @section('structured_data')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "Article",
+    "@@context": "https://schema.org",
+    "@@type": "Article",
     "headline": "{{ $post->title }}",
     "description": "{{ Str::limit(strip_tags($post->meta_description ?: $post->summary()), 200) }}",
     "datePublished": "{{ $post->published_at?->toISOString() }}",
     "dateModified": "{{ $post->updated_at->toISOString() }}",
     "author": {
-        "@type": "Person",
+        "@@type": "Person",
         "name": "{{ $post->author?->name ?? config('app.name') }}"
     },
     "publisher": {
-        "@type": "Organization",
+        "@@type": "Organization",
         "name": "{{ config('app.name') }}"
     },
     "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "{{ url()->current() }}"
+        "@@type": "WebPage",
+        "@@id": "{{ url()->current() }}"
     }
     @if($post->cover_image)
     ,"image": "{{ $post->cover_image }}"

@@ -39,14 +39,14 @@
     {{-- JSON-LD: Organization --}}
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "Organization",
+        "@@context": "https://schema.org",
+        "@@type": "Organization",
         "name": "{{ config('app.name') }}",
         "url": "{{ url('/') }}",
         "description": "AI visibility platform that tracks brand citations across ChatGPT, Gemini, Perplexity and Google AI Overviews.",
         "sameAs": [],
         "contactPoint": {
-            "@type": "ContactPoint",
+            "@@type": "ContactPoint",
             "contactType": "sales",
             "email": "hello@getcited.io"
         }
@@ -56,12 +56,12 @@
     {{-- JSON-LD: WebSite with SearchAction --}}
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
+        "@@context": "https://schema.org",
+        "@@type": "WebSite",
         "name": "{{ config('app.name') }}",
         "url": "{{ url('/') }}",
         "potentialAction": {
-            "@type": "SearchAction",
+            "@@type": "SearchAction",
             "target": "{{ url('/blog') }}?q={search_term_string}",
             "query-input": "required name=search_term_string"
         }
@@ -71,13 +71,13 @@
     {{-- JSON-LD: SoftwareApplication --}}
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@@context": "https://schema.org",
+        "@@type": "SoftwareApplication",
         "name": "{{ config('app.name') }}",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": {
-            "@type": "AggregateOffer",
+            "@@type": "AggregateOffer",
             "priceCurrency": "INR",
             "lowPrice": "0",
             "highPrice": "75000",
@@ -197,8 +197,8 @@
 @hasSection('faq_schema')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@@context": "https://schema.org",
+    "@@type": "FAQPage",
     "mainEntity": [@yield('faq_schema')]
 }
 </script>

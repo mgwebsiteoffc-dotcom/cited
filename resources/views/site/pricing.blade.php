@@ -5,30 +5,30 @@
 @section('structured_data')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@@context": "https://schema.org",
+    "@@type": "FAQPage",
     "mainEntity": [
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "Is there a free trial?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "Yes. Every plan comes with a free trial period. No credit card required. You get full access to all features in your plan tier during the trial."
             }
         },
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "Can I change plans later?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "Yes. You can upgrade or downgrade at any time. Changes take effect at the start of your next billing cycle. If you upgrade mid-cycle, you'll get prorated access immediately."
             }
         },
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "Do competitors cost extra?",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "No. Competitor tracking is included in every plan. Competitors are measured from the same prompt runs as your brand, so they cost you nothing extra."
             }
         }
