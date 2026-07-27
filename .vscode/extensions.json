@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "laravel.vscode-laravel",
+        "bmewburn.vscode-intelephense-client",
+        "onecentlin.laravel-blade",
+        "amiralizadeh9480.laravel-extra-intellisense",
+        "bradlc.vscode-tailwindcss",
+        "xdebug.php-debug",
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "cweijan.vscode-mysql-client2"
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "editor.formatOnSave": false,
+    "files.eol": "\n",
+    "files.associations": {
+        "*.blade.php": "blade"
+    },
+
+    // Point this at Laragon's PHP if Intelephense can't find it:
+    // "php.validate.executablePath": "C:\\laragon\\bin\\php\\php-8.3\\php.exe",
+
+    "intelephense.environment.phpVersion": "8.3.0",
+    "intelephense.files.exclude": [
+        "**/node_modules/**",
+        "**/vendor/**/{Tests,tests}/**",
+        "**/storage/framework/views/**"
+    ],
+    "intelephense.diagnostics.undefinedMethods": false,
+
+    "emmet.includeLanguages": { "blade": "html" },
+    "tailwindCSS.includeLanguages": { "blade": "html", "php": "html" },
+    "tailwindCSS.experimental.classRegex": [
+        ["class[:]?\\s*[\"']([^\"']*)[\"']", "([a-zA-Z0-9\\-:\\[\\]\\/\\.%]+)"]
+    ],
+
+    "search.exclude": {
+        "**/vendor": true,
+        "**/node_modules": true,
+        "**/public/build": true,
+        "**/storage/framework": true,
+        "**/storage/logs": true
+    },
+
+    "[php]": { "editor.defaultFormatter": "bmewburn.vscode-intelephense-client" },
+    "[blade]": {
+        "editor.autoClosingBrackets": "always"
+    },
+    "i18n-ally.localesPaths": [
+        "../../../../laragon/www/geosaas"
+    ]
+}

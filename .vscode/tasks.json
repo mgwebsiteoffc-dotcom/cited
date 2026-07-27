@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Serve (php artisan serve)",
+            "type": "shell",
+            "command": "php artisan serve",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "Vite dev (npm run dev)",
+            "type": "shell",
+            "command": "npm run dev",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "dev" }
+        },
+        {
+            "label": "Start dev (serve + vite)",
+            "dependsOn": ["Serve (php artisan serve)", "Vite dev (npm run dev)"],
+            "dependsOrder": "parallel",
+            "problemMatcher": [],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Fresh DB + seed",
+            "type": "shell",
+            "command": "php artisan migrate:fresh --seed",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run tests",
+            "type": "shell",
+            "command": "php artisan test",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clear all caches",
+            "type": "shell",
+            "command": "php artisan optimize:clear",
+            "problemMatcher": []
+        }
+    ]
+}
