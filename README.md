@@ -1,5 +1,7 @@
 # Cited — AI Visibility & GEO SaaS
 
+> **Arena session branch** `arena/019fa836-cited` — updated 2026-07-28
+
 A complete multi-tenant SaaS that tracks how AI engines (ChatGPT, Perplexity, Gemini, Google AI Overviews) talk about a brand — and, crucially, **which third-party sources those engines actually read**.
 
 Built with **Laravel 13 · Blade · MySQL · Tailwind 4**, mobile-first.
