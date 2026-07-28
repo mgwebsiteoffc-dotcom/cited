@@ -3,73 +3,197 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>@yield('title', 'AI Visibility for Indian Brands') · {{ config('app.name') }}</title>
-    <meta name="description" content="@yield('meta_description', 'See which sources ChatGPT, Gemini and Perplexity actually read when they answer questions about your category — and get the work order to fix it.')">
+
+    {{-- Primary Meta Tags --}}
+    <title>@yield('title', 'AI Visibility Platform — Track & Fix Brand Citations in AI Search') · {{ config('app.name') }}</title>
+    <meta name="title" content="@yield('title', 'AI Visibility Platform — Track & Fix Brand Citations in AI Search') · {{ config('app.name') }}">
+    <meta name="description" content="@yield('meta_description', 'Track what ChatGPT, Gemini, Perplexity & Google AI say about your brand. See which sources AI reads, find citation gaps, and get actionable work orders to boost your AI search visibility.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'AI visibility, AI search, ChatGPT citations, Perplexity citations, Gemini citations, AI SEO, GEO, Generative Engine Optimization, AI brand monitoring, AI search optimization, citation tracking')">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="{{ config('app.name') }}">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+
+    {{-- Open Graph / Facebook --}}
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:title" content="@yield('title', 'AI Visibility Platform') · {{ config('app.name') }}">
+    <meta property="og:description" content="@yield('meta_description', 'Track what ChatGPT, Gemini, Perplexity & Google AI say about your brand. See which sources AI reads and get actionable work orders.')">
+    <meta property="og:image" content="@yield('og_image', asset('images/og-default.png'))">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:locale" content="en_US">
+
+    {{-- Twitter --}}
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="@yield('canonical', url()->current())">
+    <meta property="twitter:title" content="@yield('title', 'AI Visibility Platform') · {{ config('app.name') }}">
+    <meta property="twitter:description" content="@yield('meta_description', 'Track what ChatGPT, Gemini, Perplexity & Google AI say about your brand.')">
+    <meta property="twitter:image" content="@yield('og_image', asset('images/og-default.png'))">
+
+    {{-- Additional SEO / AEO / GEO Meta --}}
+    <meta name="geo.region" content="IN">
+    <meta name="geo.placename" content="India">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="3 days">
+    <meta name="rating" content="general">
+
+    {{-- JSON-LD: Organization --}}
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Organization",
+        "name": "{{ config('app.name') }}",
+        "url": "{{ url('/') }}",
+        "description": "AI visibility platform that tracks brand citations across ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+        "sameAs": [],
+        "contactPoint": {
+            "@@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "hello@getcited.io"
+        }
+    }
+    </script>
+
+    {{-- JSON-LD: WebSite with SearchAction --}}
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "WebSite",
+        "name": "{{ config('app.name') }}",
+        "url": "{{ url('/') }}",
+        "potentialAction": {
+            "@@type": "SearchAction",
+            "target": "{{ url('/blog') }}?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    {{-- JSON-LD: SoftwareApplication --}}
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "SoftwareApplication",
+        "name": "{{ config('app.name') }}",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@@type": "AggregateOffer",
+            "priceCurrency": "INR",
+            "lowPrice": "0",
+            "highPrice": "75000",
+            "offerCount": "5"
+        },
+        "description": "AI visibility platform for brands and agencies. Track AI citations, diagnose gaps, and fix your presence across ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+        "url": "{{ url('/') }}"
+    }
+    </script>
+
+    @yield('structured_data')
+
     @vite(['resources/css/app.css'])
+    @stack('head')
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body class="h-full bg-white antialiased text-slate-800">
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-        <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
-            <div class="h-8 w-8 rounded-lg bg-brand-600 grid place-items-center text-white font-bold text-sm">C</div>
-            <span class="font-semibold text-slate-900">{{ config('app.name') }}</span>
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200" role="banner">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-4">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0" aria-label="{{ config('app.name') }} Home">
+            <div class="h-8 w-8 rounded-lg bg-brand-600 grid place-items-center text-white font-bold text-xs">C</div>
+            <span class="font-bold text-slate-900 text-sm tracking-tight">{{ config('app.name') }}</span>
         </a>
-        <nav class="hidden md:flex items-center gap-6 text-sm ml-6">
-            <a href="{{ route('pricing') }}" class="text-slate-600 hover:text-slate-900">Pricing</a>
-            <a href="{{ route('methodology') }}" class="text-slate-600 hover:text-slate-900">Methodology</a>
-            <a href="{{ route('blog') }}" class="text-slate-600 hover:text-slate-900">Blog</a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[13px] ml-6" aria-label="Main navigation">
+            <a href="{{ route('pricing') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Pricing</a>
+            <a href="{{ route('methodology') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Methodology</a>
+            <a href="{{ route('blog') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Blog</a>
         </nav>
+
         <div class="ml-auto flex items-center gap-2">
             @auth
-                <a href="{{ route('dashboard') }}" class="tap inline-flex items-center px-4 rounded-lg bg-brand-600 text-white text-sm font-medium">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold hover:bg-brand-700 transition shadow-sm">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="tap hidden sm:inline-flex items-center px-3 text-sm text-slate-600">Log in</a>
-                <a href="{{ route('audit') }}" class="tap inline-flex items-center px-4 rounded-lg bg-brand-600 text-white text-sm font-medium">Free audit</a>
+                <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center px-3 py-2 text-[13px] font-medium text-slate-600 hover:text-slate-900 transition">Log in</a>
+                <a href="{{ route('audit') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold hover:bg-brand-700 transition shadow-sm">Run AI Audit</a>
             @endauth
-            <button class="md:hidden tap grid place-items-center" onclick="document.getElementById('mnav').classList.toggle('hidden')" aria-label="Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <button class="lg:hidden grid place-items-center w-8 h-8 rounded hover:bg-slate-100 transition" onclick="document.getElementById('mnav').classList.toggle('hidden')" aria-label="Menu">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
     </div>
-    <nav id="mnav" class="hidden md:hidden border-t border-slate-200 px-4 py-2 space-y-1">
-        <a href="{{ route('pricing') }}" class="tap flex items-center text-sm text-slate-600">Pricing</a>
-        <a href="{{ route('methodology') }}" class="tap flex items-center text-sm text-slate-600">Methodology</a>
-        <a href="{{ route('blog') }}" class="tap flex items-center text-sm text-slate-600">Blog</a>
-        <a href="{{ route('login') }}" class="tap flex items-center text-sm text-slate-600">Log in</a>
+    <nav id="mnav" class="hidden lg:hidden border-t border-slate-100 px-4 py-2 space-y-0.5 bg-white" aria-label="Mobile navigation">
+        <a href="{{ route('pricing') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Pricing</a>
+        <a href="{{ route('methodology') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Methodology</a>
+        <a href="{{ route('blog') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Blog</a>
+        @guest
+            <a href="{{ route('login') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Log in</a>
+            <a href="{{ route('audit') }}" class="flex items-center justify-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold mt-1">Run AI Audit</a>
+        @endguest
     </nav>
 </header>
 
+<main role="main">
 @yield('body')
+</main>
 
-<footer class="border-t border-slate-200 bg-slate-50 mt-16">
-    <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8 text-sm">
-        <div>
-            <div class="flex items-center gap-2 mb-3">
-                <div class="h-7 w-7 rounded-lg bg-brand-600 grid place-items-center text-white font-bold text-xs">C</div>
-                <span class="font-semibold text-slate-900">{{ config('app.name') }}</span>
+<footer class="border-t border-slate-200 bg-slate-950 mt-0" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-10">
+            <div class="col-span-2 md:col-span-1">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 grid place-items-center text-white font-bold text-xs">C</div>
+                    <span class="font-bold text-white text-base tracking-tight">{{ config('app.name') }}</span>
+                </div>
+                <p class="text-slate-400 text-xs leading-relaxed">AI visibility platform for brands and agencies.</p>
+                <div class="flex gap-2 mt-3">
+                    <a href="#" class="h-8 w-8 rounded-lg bg-slate-800 hover:bg-slate-700 grid place-items-center text-slate-400 hover:text-white transition-colors" aria-label="Twitter"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" class="h-8 w-8 rounded-lg bg-slate-800 hover:bg-slate-700 grid place-items-center text-slate-400 hover:text-white transition-colors" aria-label="LinkedIn"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
             </div>
-            <p class="text-slate-500 leading-relaxed">Earned AI visibility for Indian brands. Track what AI says, fix where it reads.</p>
+            <div>
+                <h3 class="text-white font-semibold text-xs mb-2.5">Product</h3>
+                <ul class="space-y-1.5">
+                    <li><a href="{{ route('audit') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Free Audit</a></li>
+                    <li><a href="{{ route('pricing') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Pricing</a></li>
+                    <li><a href="{{ route('methodology') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Methodology</a></li>
+                    <li><a href="{{ route('register') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Start Trial</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold text-xs mb-2.5">Resources</h3>
+                <ul class="space-y-1.5">
+                    <li><a href="{{ route('blog') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Blog</a></li>
+                    <li><a href="{{ route('methodology') }}" class="text-slate-400 hover:text-white text-xs transition-colors">Documentation</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-white text-xs transition-colors">Case Studies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-semibold text-xs mb-2.5">Company</h3>
+                <ul class="space-y-1.5">
+                    <li><a href="#" class="text-slate-400 hover:text-white text-xs transition-colors">About</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-white text-xs transition-colors">Contact</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-white text-xs transition-colors">Privacy</a></li>
+                    <li><a href="#" class="text-slate-400 hover:text-white text-xs transition-colors">Terms</a></li>
+                </ul>
+            </div>
         </div>
-        <div>
-            <h3 class="font-medium text-slate-900 mb-2">Product</h3>
-            <ul class="space-y-1.5 text-slate-500">
-                <li><a href="{{ route('pricing') }}" class="hover:text-slate-900">Pricing</a></li>
-                <li><a href="{{ route('audit') }}" class="hover:text-slate-900">Free audit</a></li>
-                <li><a href="{{ route('methodology') }}" class="hover:text-slate-900">Methodology</a></li>
-            </ul>
+        <div class="border-t border-slate-800 mt-8 pt-5 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p class="text-slate-500 text-[11px]">© {{ date('Y') }} {{ config('app.name') }}. All rights reserved.</p>
+            <p class="text-slate-600 text-[11px]">Made for brands that want to be cited, not just indexed.</p>
         </div>
-        <div>
-            <h3 class="font-medium text-slate-900 mb-2">Company</h3>
-            <ul class="space-y-1.5 text-slate-500">
-                <li><a href="{{ route('blog') }}" class="hover:text-slate-900">Blog</a></li>
-                <li><a href="{{ route('register') }}" class="hover:text-slate-900">Start trial</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-        © {{ date('Y') }} {{ config('app.name') }}. Prices in INR, GST extra.
     </div>
 </footer>
+
+{{-- FAQ Schema Helper (for AEO) --}}
+@hasSection('faq_schema')
+<script type="application/ld+json">
+{
+    "@@context": "https://schema.org",
+    "@@type": "FAQPage",
+    "mainEntity": [@yield('faq_schema')]
+}
+</script>
+@endif
+
 </body>
 </html>
