@@ -96,43 +96,39 @@
 </head>
 <body class="h-full bg-white antialiased text-slate-800">
 
-<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/60" role="banner">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4">
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="{{ config('app.name') }} Home">
-            <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 grid place-items-center text-white font-bold text-sm shadow-sm shadow-brand-600/25">C</div>
-            <span class="font-bold text-slate-900 text-lg tracking-tight">{{ config('app.name') }}</span>
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200" role="banner">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-4">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0" aria-label="{{ config('app.name') }} Home">
+            <div class="h-8 w-8 rounded-lg bg-brand-600 grid place-items-center text-white font-bold text-xs">C</div>
+            <span class="font-bold text-slate-900 text-sm tracking-tight">{{ config('app.name') }}</span>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-1 ml-8" aria-label="Main navigation">
-            <a href="{{ route('home') }}" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50 transition-colors">Home</a>
-            <a href="{{ route('pricing') }}" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50 transition-colors">Pricing</a>
-            <a href="{{ route('methodology') }}" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50 transition-colors">Methodology</a>
-            <a href="{{ route('blog') }}" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50 transition-colors">Blog</a>
+        <nav class="hidden lg:flex items-center gap-6 text-[13px] ml-6" aria-label="Main navigation">
+            <a href="{{ route('pricing') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Pricing</a>
+            <a href="{{ route('methodology') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Methodology</a>
+            <a href="{{ route('blog') }}" class="text-slate-500 hover:text-slate-900 transition-colors">Blog</a>
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
             @auth
-                <a href="{{ route('dashboard') }}" class="tap inline-flex items-center px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold hover:bg-brand-700 transition shadow-sm">Dashboard</a>
             @else
-                <a href="{{ route('login') }}" class="tap hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log in</a>
-                <a href="{{ route('audit') }}" class="tap inline-flex items-center px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm">Free audit</a>
+                <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center px-3 py-2 text-[13px] font-medium text-slate-600 hover:text-slate-900 transition">Log in</a>
+                <a href="{{ route('audit') }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold hover:bg-brand-700 transition shadow-sm">Run AI Audit</a>
             @endauth
-            <button class="lg:hidden tap grid place-items-center rounded-lg hover:bg-slate-100 transition-colors" onclick="document.getElementById('mnav').classList.toggle('hidden'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')" aria-label="Menu" aria-expanded="false">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <button class="lg:hidden grid place-items-center w-8 h-8 rounded hover:bg-slate-100 transition" onclick="document.getElementById('mnav').classList.toggle('hidden')" aria-label="Menu">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
     </div>
-    <nav id="mnav" class="hidden lg:hidden border-t border-slate-200/60 px-4 py-3 space-y-1 bg-white" aria-label="Mobile navigation">
-        <a href="{{ route('home') }}" class="tap flex items-center px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-slate-50">Home</a>
-        <a href="{{ route('pricing') }}" class="tap flex items-center px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-slate-50">Pricing</a>
-        <a href="{{ route('methodology') }}" class="tap flex items-center px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-slate-50">Methodology</a>
-        <a href="{{ route('blog') }}" class="tap flex items-center px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-slate-50">Blog</a>
-        <div class="border-t border-slate-100 pt-2 mt-2">
-            @guest
-                <a href="{{ route('login') }}" class="tap flex items-center px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-slate-50">Log in</a>
-                <a href="{{ route('audit') }}" class="tap flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold mt-1">Free audit</a>
-            @endguest
-        </div>
+    <nav id="mnav" class="hidden lg:hidden border-t border-slate-100 px-4 py-2 space-y-0.5 bg-white" aria-label="Mobile navigation">
+        <a href="{{ route('pricing') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Pricing</a>
+        <a href="{{ route('methodology') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Methodology</a>
+        <a href="{{ route('blog') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Blog</a>
+        @guest
+            <a href="{{ route('login') }}" class="flex items-center px-3 py-2 text-[13px] text-slate-600 hover:bg-slate-50 rounded">Log in</a>
+            <a href="{{ route('audit') }}" class="flex items-center justify-center px-4 py-2 rounded-lg bg-brand-600 text-white text-[13px] font-semibold mt-1">Run AI Audit</a>
+        @endguest
     </nav>
 </header>
 
