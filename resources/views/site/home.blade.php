@@ -29,44 +29,70 @@
 {{-- HERO --}}
 {{-- ============================================ --}}
 <section class="relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-slate-50 to-white"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-brand-600/[0.03] rounded-full blur-3xl"></div>
-    <div class="relative max-w-6xl mx-auto px-4 pt-16 pb-20 sm:pt-24 sm:pb-24">
-        <div class="max-w-3xl mx-auto text-center">
-            <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-slate-900 leading-[1.12] tracking-tight">
-                Be the answer with AI Visibility,<br class="hidden sm:block"> not the afterthought
-            </h1>
-            <p class="text-base sm:text-lg text-slate-500 mt-4 max-w-xl mx-auto leading-relaxed">
-                Buying decisions now start inside AI. {{ config('app.name') }} makes brands visible and recommendable — where customers actually decide: in ChatGPT, AI Overviews, Perplexity, Gemini and more.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-                <a href="{{ route('audit') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition shadow-sm shadow-brand-600/20">
-                    Run AI Audit
-                </a>
-                <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 font-semibold text-sm text-slate-700 hover:bg-slate-50 transition">
-                    Start free trial
-                </a>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white"></div>
+    <div class="absolute -top-24 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-brand-600/[0.04] blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 pt-14 pb-16 sm:pt-20 sm:pb-20">
+        <div class="grid lg:grid-cols-[1.02fr_.98fr] gap-10 lg:gap-14 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-brand-700 shadow-sm">
+                    <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-brand-600"></span></span>
+                    AI search has replaced the old first click
+                </div>
+                <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.45rem] font-bold text-slate-950 leading-[1.02] tracking-tight">
+                    Be the answer with AI Visibility, not the afterthought
+                </h1>
+                <p class="text-base sm:text-lg text-slate-500 mt-5 max-w-xl leading-relaxed">
+                    Buying decisions now start inside AI. {{ config('app.name') }} makes brands visible and recommendable where customers decide: ChatGPT, AI Overviews, Perplexity, Gemini and more.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                    <a href="{{ route('audit') }}" class="tap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition shadow-sm shadow-brand-600/20">
+                        Run AI Audit
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <a href="{{ route('register') }}" class="tap inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 bg-white font-semibold text-sm text-slate-700 hover:bg-slate-50 transition">
+                        Start free trial
+                    </a>
+                </div>
+
+                <div class="mt-9 grid grid-cols-3 gap-5 max-w-lg border-t border-slate-200 pt-6">
+                    <div>
+                        <p class="text-2xl font-bold text-slate-950">226</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Brands studied</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-slate-950">265+</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Prompts per audit</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-slate-950">4</p>
+                        <p class="text-[11px] text-slate-500 mt-1">AI engines tracked</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:pl-2">
+                @include('components.ai-hero-card')
             </div>
         </div>
 
         {{-- THE WORLD HAS CHANGED VISUAL --}}
-        <div class="mt-14 max-w-3xl mx-auto">
+        <div class="mt-14 max-w-4xl mx-auto">
             <p class="text-center text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-5">The world has changed</p>
-            <div class="flex items-center justify-center gap-4 sm:gap-6">
+            <div class="grid sm:grid-cols-[1fr_auto_1.4fr] items-center gap-4 sm:gap-6">
                 <div class="text-center">
-                    <div class="px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-slate-700">Search</div>
-                    <p class="text-[10px] text-slate-400 mt-1.5">Google, Bing</p>
+                    <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 shadow-sm">Search results</div>
+                    <p class="text-[10px] text-slate-400 mt-1.5">Google · Bing · blue links</p>
                 </div>
-                <svg class="w-5 h-5 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                <svg class="hidden sm:block w-5 h-5 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                 <div class="text-center">
-                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-50 border border-brand-200">
+                    <div class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-50 border border-brand-200 shadow-sm">
                         <div class="flex -space-x-1">
-                            <div class="w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[7px] font-bold text-white">G</div>
-                            <div class="w-5 h-5 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[7px] font-bold text-white">C</div>
-                            <div class="w-5 h-5 rounded-full bg-violet-500 border-2 border-white flex items-center justify-center text-[7px] font-bold text-white">P</div>
-                            <div class="w-5 h-5 rounded-full bg-amber-500 border-2 border-white flex items-center justify-center text-[7px] font-bold text-white">G</div>
+                            <div class="w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">G</div>
+                            <div class="w-6 h-6 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">C</div>
+                            <div class="w-6 h-6 rounded-full bg-violet-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">P</div>
+                            <div class="w-6 h-6 rounded-full bg-amber-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">AI</div>
                         </div>
-                        <span class="text-sm font-semibold text-slate-900">AI answer</span>
+                        <span class="text-sm font-semibold text-slate-900">AI answer surfaces</span>
                     </div>
                     <p class="text-[10px] text-slate-400 mt-1.5">ChatGPT · Gemini · Perplexity · Google AI</p>
                 </div>

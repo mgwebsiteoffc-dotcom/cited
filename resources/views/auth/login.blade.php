@@ -32,7 +32,7 @@
         </label>
         <a href="#" class="text-sm text-brand-600 font-medium hover:text-brand-700 transition-colors">Forgot password?</a>
     </div>
-    <button class="w-full rounded-lg bg-slate-900 text-white font-semibold py-3 hover:bg-slate-800 transition-colors shadow-sm">Log in</button>
+    <button class="tap w-full rounded-lg bg-brand-600 text-white font-semibold py-3 hover:bg-brand-700 transition-colors shadow-sm shadow-brand-600/20">Log in</button>
 </form>
 
 <div class="relative my-6">

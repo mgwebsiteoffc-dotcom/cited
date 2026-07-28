@@ -55,7 +55,7 @@
                    placeholder="Re-enter password">
         </div>
     </div>
-    <button class="tap w-full rounded-xl bg-slate-900 text-white font-semibold py-3 hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20">Create account</button>
+    <button class="tap w-full rounded-xl bg-brand-600 text-white font-semibold py-3 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/20">Create account</button>
     <p class="text-xs text-center text-slate-400">By creating an account you agree to our Terms of Service.</p>
 </form>
 @endsection
