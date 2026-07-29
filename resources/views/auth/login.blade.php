@@ -2,27 +2,27 @@
 @section('title', 'Log in')
 
 @section('content')
-<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Welcome back</h1>
-<p class="text-sm text-slate-500 mt-1 mb-6">Log in to your {{ config('app.name') }} account.</p>
+<h1 class="text-xl font-bold text-slate-900 tracking-tight">Welcome back</h1>
+<p class="text-sm text-slate-500 mt-1 mb-4">Log in to your {{ config('app.name') }} account.</p>
 
 @if($errors->any())
-    <div class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2.5 text-sm text-rose-700 mb-5">
+    <div class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2.5 text-sm text-rose-700 mb-4">
         {{ $errors->first() }}
     </div>
 @endif
 
-<form method="POST" action="{{ route('login') }}" class="space-y-4">
+<form method="POST" action="{{ route('login') }}" class="space-y-3">
     @csrf
     <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
         <input type="email" name="email" value="{{ old('email') }}" required autofocus
-               class="w-full rounded-lg border border-slate-300 py-3 px-3 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors"
+               class="w-full rounded-lg border border-slate-300 py-2.5 px-3 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors"
                placeholder="you@company.com">
     </div>
     <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
         <input type="password" name="password" required
-               class="w-full rounded-lg border border-slate-300 py-3 px-3 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors"
+               class="w-full rounded-lg border border-slate-300 py-2.5 px-3 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors"
                placeholder="Enter your password">
     </div>
     <div class="flex items-center justify-between">
@@ -32,10 +32,10 @@
         </label>
         <a href="#" class="text-sm text-brand-600 font-medium hover:text-brand-700 transition-colors">Forgot password?</a>
     </div>
-    <button class="w-full rounded-lg bg-slate-900 text-white font-semibold py-3 hover:bg-slate-800 transition-colors shadow-sm">Log in</button>
+    <button class="tap w-full rounded-lg bg-brand-600 text-white font-semibold py-2.5 hover:bg-brand-700 transition-colors shadow-sm shadow-brand-600/20">Log in</button>
 </form>
 
-<div class="relative my-6">
+<div class="relative my-4">
     <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
     <div class="relative flex justify-center"><span class="bg-white px-3 text-xs text-slate-400">or</span></div>
 </div>
@@ -47,7 +47,7 @@
 @endsection
 
 @section('below')
-<p class="text-center text-sm text-slate-500 mt-6">
+<p class="text-center text-sm text-slate-500 mt-4">
     No account? <a href="{{ route('register') }}" class="text-brand-600 font-semibold hover:text-brand-700 transition-colors">Start free trial</a>
 </p>
 @endsection
